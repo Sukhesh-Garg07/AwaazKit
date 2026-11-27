@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>AawaazKit — Speak. It works, even offline. | Kiroween 2026 · Skeleton Crew</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0F0E0C; --bg2:#171512; --card:#1C1A17; --card2:#24211C;
+  --ink:#FFF8EE; --muted:#C9BBA6; --line:#332E26;
+  --orange:#FF6B1A; --teal:#2DD4BF; --lime:#A3E635;
+  --radius:20px;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#FFF8EE; --bg2:#FFF1DD; --card:#FFFFFF; --card2:#FFF6E8; --ink:#1A1510; --muted:#6B5E4E; --line:#E8DDCC; }
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.65}
+a{color:var(--orange)} button{cursor:pointer;min-height:44px;font-family:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pill{border:1px solid var(--line);background:var(--card);padding:8px 12px;border-radius:999px;text-transform:none;letter-spacing:0;font-family:Inter,sans-serif;font-size:13px;color:var(--ink)}
+.hero{padding:36px 0 10px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--orange);color:#fff;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px}
+.hero h1{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(64px,11vw,120px);line-height:.88;letter-spacing:-.04em;margin:20px 0 14px}
+.hero h1 span{color:var(--orange)}
+.lede{font-size:clamp(20px,2.6vw,26px);line-height:1.35;max-width:780px;font-weight:600;margin:0}
+.sub{color:var(--muted);max-width:720px;font-size:17px;margin:16px 0 0}
+.heroFacts{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 8px}
+.fact{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;min-width:150px;flex:1}
+.fact b{display:block;font-size:15px}
+.fact span{font-size:13px;color:var(--muted)}
+section{padding:38px 0}
+h2.sec{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(32px,4.5vw,48px);line-height:1;letter-spacing:-.02em;margin:0 0 10px}
+.secsub{color:var(--muted);margin:0 0 22px;max-width:760px;font-size:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h3{margin:0 0 8px;font-size:19px;line-height:1.25}
+.card p{color:var(--muted);font-size:15px;margin:0}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
+.bigquote{background:var(--orange);color:#fff;border-radius:24px;padding:26px}
+.bigquote p{font-size:clamp(20px,2.6vw,26px);line-height:1.4;font-weight:600;margin:0}
+.bigquote small{display:block;margin-top:12px;opacity:.9;font-size:14px;font-weight:500}
+.problem{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.problem{grid-template-columns:1fr}}
+.problem .num{font-family:"Bricolage Grotesque";font-size:42px;color:var(--orange);line-height:1}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:820px){.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.flow{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}
+.step b{font-family:"JetBrains Mono";font-size:12px;color:var(--orange);letter-spacing:.08em}
+.step h4{margin:8px 0 6px;font-size:16px}
+.step p{margin:0;color:var(--muted);font-size:14px}
+.demo{background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;border-radius:999px;font-weight:700}
+.tab.active{background:var(--ink);color:var(--bg)}
+.phones{display:grid;grid-template-columns:340px 1fr;gap:20px}
+@media(max-width:820px){.phones{grid-template-columns:1fr}}
+.phone{background:#111;border:6px solid #000;border-radius:36px;padding:16px;color:#fff;min-height:560px}
+.status{display:flex;justify-content:space-between;font-size:12px;opacity:.85;font-family:"JetBrains Mono"}
+.mic{width:84px;height:84px;border-radius:50%;background:var(--orange);border:0;color:#fff;font-size:32px;display:grid;place-items:center;margin:16px auto;box-shadow:0 0 0 10px rgba(255,107,26,.18)}
+.mic.listening{animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion: reduce){.mic.listening{animation:none}}
+.bigbtn{display:block;width:100%;text-align:left;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:inherit;padding:14px;border-radius:14px;margin:8px 0;font-weight:600}
+.transcript{background:rgba(0,0,0,.28);border-radius:12px;padding:12px;font-size:14px;min-height:68px;line-height:1.5}
+.toggleRow{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{font-size:13px;padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.convo{display:grid;gap:10px}
+.bubble{border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.5;max-width:92%}
+.bubble.user{background:var(--card2);border:1px solid var(--line);justify-self:end}
+.bubble.app{background:#111;color:#fff;justify-self:start}
+@media (prefers-color-scheme: light){.bubble.app{background:#1A1510}}
+.bubble small{display:block;font-size:12px;opacity:.7;margin-bottom:4px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{font-weight:700;cursor:pointer;font-size:17px}
+.faq p{color:var(--muted);margin:8px 0 0;max-width:760px}
+.footer{padding:32px 0 54px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.klist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.klist li{display:flex;gap:12px;font-size:15px;color:var(--muted)}
+.klist li b{color:var(--ink)}
+.dot{width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;flex-shrink:0;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <span>Kiroween 2026 · Skeleton Crew</span>
+    <span class="pill">A project explainer — for anyone discovering AawaazKit for the first time</span>
+  </div>
+
+  <!-- HERO: WHAT IT IS -->
+  <header class="hero">
+    <span class="eyebrow">🎙️ Voice-first · Offline-first · In your language</span>
+    <h1>Aawaaz<span>Kit</span></h1>
+    <p class="lede">An app you can talk to — in Hindi, Punjabi or English — that still works when the internet doesn't.</p>
+    <p class="sub">AawaazKit is not one app. It's a reusable <strong style="color:var(--ink)">skeleton</strong> — a shared foundation for building voice-first apps for people who are often left out by normal apps: people with low literacy, people on patchy connections, and people who are simply more comfortable speaking than typing. Two very different apps are built on it here to prove it works.</p>
+    <div class="heroFacts">
+      <div class="fact"><b>🗣️ Speak, don't type</b><span>Ask out loud, hear the answer back</span></div>
+      <div class="fact"><b>📴 No internet? No problem</b><span>Works offline, syncs later</span></div>
+      <div class="fact"><b>🔤 Big, clear, simple</b><span>Large text &amp; big tap targets</span></div>
+      <div class="fact"><b>🦴 One core, many apps</b><span>Build once, reuse everywhere</span></div>
+    </div>
+  </header>
+
+  <div class="bigquote">
+    <p>“Aaj khane mein kya hai?” — “Patiala mandi mein gehu ka bhav kya hai?”</p>
+    <small>Two questions, from two completely different lives. The same voice, the same offline engine, the same simple screen answers both. That's the whole idea of AawaazKit.</small>
+  </div>
+
+  <!-- THE PROBLEM -->
+  <section>
+    <h2 class="sec">The problem it solves</h2>
+    <p class="secsub">Most apps quietly assume three things about you. For millions of people around Patiala — and across India — at least one of those assumptions is false every day.</p>
+    <div class="problem">
+      <div class="card"><div class="num">01</div><h3 style="margin-top:10px">“You can read and type easily”</h3><p>Menus, forms and small English text shut out low-literacy users — even when the information itself is simple, like today's menu or today's crop price.</p></div>
+      <div class="card"><div class="num">02</div><h3 style="margin-top:10px">“You're always online”</h3><p>Hostel Wi-Fi drops. Fields and villages have weak signal. If an app needs the internet for every tap, it fails exactly when people need it most.</p></div>
+      <div class="card"><div class="num">03</div><h3 style="margin-top:10px">“You speak English”</h3><p>People think and ask questions in Hindi and Punjabi. Forcing them into English first is a barrier before they've even started.</p></div>
+    </div>
+    <p style="color:var(--muted);max-width:760px">AawaazKit flips all three: <strong style="color:var(--ink)">speaking is the main way in, listening is the main way out, and offline is the default — not an error.</strong></p>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section>
+    <h2 class="sec">How it works — in 4 steps</h2>
+    <p class="secsub">No account forms to wrestle with, no long menus to hunt through. This is the journey for every question, in both apps.</p>
+    <div class="flow">
+      <div class="step"><b>STEP 1</b><h4>🎙️ You speak or tap</h4><p>Tap the big mic and ask naturally — or tap a large button if it's noisy. Both do the same thing.</p></div>
+      <div class="step"><b>STEP 2</b><h4>🧠 It understands the intent</h4><p>Not the exact words — the <em>job</em>: check the menu, check a price, log a complaint, see a bill.</p></div>
+      <div class="step"><b>STEP 3</b><h4>🔊 It answers out loud</h4><p>A short spoken answer plus large, clear text on screen. Yesterday's data is already saved on the phone.</p></div>
+      <div class="step"><b>STEP 4</b><h4>🔄 It syncs when it can</h4><p>Offline actions — like a complaint — wait in a queue and send themselves when connection returns.</p></div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE DEMO -->
+  <section id="demo">
+    <h2 class="sec">Try it — tap through the idea</h2>
+    <p class="secsub">This phone is a vision demo of how the apps feel, not the finished product. Switch between the two apps and the shared core, tap the mic, and try the offline toggle to see what changes — and what doesn't.</p>
+    <div class="demo">
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('mess',this)">🍛 App 1 — Mess Helper</button>
+        <button class="tab" onclick="switchTab('mandi',this)">🌾 App 2 — Mandi Checker</button>
+        <button class="tab" onclick="switchTab('core',this)">🦴 The Shared Skeleton</button>
+      </div>
+      <div class="phones">
+        <div class="phone">
+          <div class="status"><span>9:41 • AawaazKit</span><span id="netBadge">🟢 Online</span></div>
+          <div id="phoneContent"></div>
+        </div>
+        <div>
+          <div id="tabExplain"></div>
+          <div class="toggleRow">
+            <button class="chip" onclick="toggleOffline()">📴 Try Offline Mode</button>
+            <button class="chip" onclick="toggleLang()">🗣️ Language: <span id="langLabel">Hindi + Punjabi + English</span></button>
+            <button class="chip" onclick="speakDemo()">🔊 Hear the answer spoken</button>
+          </div>
+          <div class="card">
+            <h3>Notice what's <em>not</em> here</h3>
+            <p>No tiny links. No English-only menus. No “No Internet Connection” dead end. Every action can be spoken, every answer can be heard, and the big buttons always work as a backup when voice recognition is noisy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP 1 -->
+  <section>
+    <div class="grid2">
+      <div>
+        <span class="tag" style="color:var(--orange)">App 1 · For hostel students</span>
+        <h2 class="sec" style="margin-top:12px">Hostel Mess Helper</h2>
+        <p class="secsub" style="margin-bottom:14px">For students living in hostels on unreliable Wi-Fi. Three daily questions, answered by voice in seconds — no notice board, no asking around, no opening a cluttered portal.</p>
+        <ul class="klist">
+          <li><span class="dot">1</span><div><b>“Aaj khane mein kya hai?”</b> — hear today's menu for breakfast, lunch and dinner.</div></li>
+          <li><span class="dot">2</span><div><b>“Mera mess bill kitna hai?”</b> — hear this month's bill, in plain words.</div></li>
+          <li><span class="dot">3</span><div><b>“Complaint likho…”</b> — speak a complaint (too much salt, cold food). It is saved offline and sent when Wi-Fi returns.</div></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What a conversation feels like</h3>
+        <div class="convo" style="margin-top:14px">
+          <div class="bubble user"><small>Student · speaks</small>“Aaj dinner mein kya hai? Aur mera bill kitna hai?”</div>
+          <div class="bubble app"><small>AawaazKit · speaks back</small>“Aaj dinner: Dal Tadka, Jeera Rice, Roti, Salad. Is month ka mess bill: ₹2,840.” <span style="opacity:.75">(Illustrative example)</span></div>
+          <div class="bubble user"><small>Student · offline, later</small>“Complaint likho — dal mein namak zyada hai.”</div>
+          <div class="bubble app"><small>AawaazKit</small>“Complaint saved. Wi-Fi aate hi bhej dunga.” — <em>Saved offline, queued to sync.</em></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP 2 -->
+  <section style="padding-top:8px">
+    <div class="grid2">
+      <div class="card">
+        <h3>What a conversation feels like</h3>
+        <div class="convo" style="margin-top:14px">
+          <div class="bubble user"><small>Farmer · speaks</small>“Patiala mandi mein gehu ka bhav kya hai?”</div>
+          <div class="bubble app"><small>AawaazKit · speaks back</small>“Patiala Mandi — Gehu aaj ₹2,425 per quintal. Pichhle hafte se ₹35 zyada.” <span style="opacity:.75">(Demo price shown for illustration — the real app names its source and date with every price.)</span></div>
+          <div class="bubble user"><small>Farmer</small>“Ye bhav ghar par bhejo.”</div>
+          <div class="bubble app"><small>AawaazKit</small>Price shared onward via WhatsApp / SMS — so family can see it even without opening the app.</div>
+        </div>
+      </div>
+      <div>
+        <span class="tag" style="color:var(--teal)">App 2 · For farming families</span>
+        <h2 class="sec" style="margin-top:12px">Mandi Price Checker</h2>
+        <p class="secsub" style="margin-bottom:14px">For farming families around Patiala who need to know what their crop is worth <em>today</em> — before deciding when and where to sell. Asking by voice beats travelling to the mandi just to find out a price.</p>
+        <ul class="klist">
+          <li><span class="dot">1</span><div><b>Ask for any crop</b> — wheat (gehu), paddy / rice, and more, by name, by voice.</div></li>
+          <li><span class="dot">2</span><div><b>Hear price + direction</b> — not just a number, but “up ₹35 from last week” in simple words.</div></li>
+          <li><span class="dot">3</span><div><b>Works in the field</b> — recent prices stay cached on the phone, so no data pack is needed to check again.</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE SKELETON -->
+  <section>
+    <h2 class="sec">The skeleton underneath both apps</h2>
+    <p class="secsub">This is the heart of the project — and why it's in the <strong style="color:var(--ink)">Skeleton Crew</strong> category of Kiroween 2026, which asks for <em>“a skeleton code template lean enough to be clear but flexible enough to support various use cases”</em>, proven with <em>“two distinct applications from your foundation.”</em> The skeleton is built once; every future app inherits all of it.</p>
+    <div class="grid2">
+      <div class="card"><span class="tag">🎙️ VoiceKit</span><h3 style="margin-top:10px">Voice in, voice out</h3><p>Speech recognition and spoken replies in Hindi, Punjabi and English, built on the Web Speech API — plus a simple list of intents (check price, check menu, log complaint) that each new app extends, instead of starting from zero.</p></div>
+      <div class="card"><span class="tag">📴 OfflineKit</span><h3 style="margin-top:10px">Offline queue &amp; sync</h3><p>A local-first store on the phone. Reading works from cache; writing goes into a queue. Clear conflict rules keep it predictable — for example, complaints and bills are append-only, so nothing is silently overwritten when two offline edits meet.</p></div>
+      <div class="card"><span class="tag">♿ AccessShell</span><h3 style="margin-top:10px">Accessible screen for everyone</h3><p>Minimum 18px text, 56px tap targets, high contrast, and screen-reader-safe layout — as the shared shell, not an afterthought per app. If a feature can't be spoken or tapped big, it doesn't ship.</p></div>
+      <div class="card"><span class="tag">📤 ShareKit</span><h3 style="margin-top:10px">Share with no-data users</h3><p>A price or a menu is only useful if it can travel. ShareKit sends answers onward over WhatsApp or SMS, for family members who don't have the app — or don't have data.</p></div>
+    </div>
+
+    <div style="height:16px"></div>
+    <div class="card" style="padding:0;overflow:hidden;overflow-x:auto">
+      <table>
+        <tr><th></th><th>🍛 Mess Helper</th><th>🌾 Mandi Checker</th><th>🦴 Shared from skeleton</th></tr>
+        <tr><td><b>Who uses it</b></td><td>Hostel students</td><td>Farming families near Patiala</td><td>—</td></tr>
+        <tr><td><b>Main question</b></td><td>What's the menu / bill?</td><td>What's today's crop price?</td><td>—</td></tr>
+        <tr><td><b>Data</b></td><td>Mess menu, bills, complaints</td><td>Mandi prices &amp; weekly trend</td><td>—</td></tr>
+        <tr><td><b>Voice, offline, big text, share</b></td><td colspan="2" style="text-align:center">✓ Same in both</td><td>VoiceKit · OfflineKit · AccessShell · ShareKit</td></tr>
+      </table>
+    </div>
+    <p style="color:var(--muted);max-width:760px">Two different people, two different data sources, two different daily problems — one foundation. A third app (a clinic-token helper, a bus-timing speaker, a ration-shop checker) would only need its own questions and data; the voice, offline and accessibility work is already done.</p>
+  </section>
+
+  <!-- WHO IT'S FOR -->
+  <section>
+    <h2 class="sec">Who this is for</h2>
+    <div class="grid3">
+      <div class="card"><h3>🎓 The hosteller</h3><p>On patchy hostel Wi-Fi, hungry between classes, who wants the menu and their bill without visiting a notice board or a slow portal.</p></div>
+      <div class="card"><h3>🌾 The farming family</h3><p>Around Patiala, deciding when to sell. A spoken price with a simple trend — in their language, on a basic phone connection — is genuinely decision-changing information.</p></div>
+      <div class="card"><h3>👩‍💻 The next builder</h3><p>Any developer who wants to build for low-literacy, low-connectivity users without re-solving voice, offline sync and accessibility from scratch each time.</p></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WAS BUILT -->
+  <section>
+    <h2 class="sec">How it was built — with Kiro</h2>
+    <p class="secsub">AawaazKit is a Kiroween 2026 entry, built with Kiro — AWS's spec-driven AI development tool. For readers curious about the process, the short version:</p>
+    <div class="grid2">
+      <div class="card"><h3>📐 Specs before code</h3><p>Three written specs — one for the skeleton core, one per app — each with requirements, design and tasks, so the skeleton stays lean and the two apps stay genuinely distinct.</p></div>
+      <div class="card"><h3>🧭 Steering &amp; hooks</h3><p>Persistent steering docs hold the accessibility and offline-sync rules. Hooks automatically re-check accessibility and run property-based tests on the offline queue — testing that <em>every</em> ordering of offline edits still merges deterministically.</p></div>
+      <div class="card"><h3>🤖 An independent checker</h3><p>A separate Kiro Crew verifier bot re-runs those accessibility and sync tests and files its own report — following the principle praised in the Kiro community in November 2026: the agent that builds something shouldn't be the one that certifies it.</p></div>
+      <div class="card"><h3>📚 Real docs, via MCP</h3><p>A docs connection (Context7 MCP) gives Kiro the real documentation for the speech and offline libraries it uses, so it builds against actual APIs instead of guessed ones.</p></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <h2 class="sec">Questions people ask</h2>
+    <details open><summary>Is AawaazKit one app or two?</summary><p>Neither, exactly — it's a foundation plus two proof apps. The Mess Helper and Mandi Checker are real, usable apps, but the project being judged is the skeleton they share: if the skeleton is good, the next ten apps get easier.</p></details>
+    <details><summary>Does it really work without internet?</summary><p>Reading does — menus and recent prices are stored on the phone. Actions like logging a complaint are saved into a queue offline and sent automatically when a connection returns. New live data (like today's mandi price) does need a connection at some point to arrive; the point is the app never becomes useless in between.</p></details>
+    <details><summary>What if voice recognition gets it wrong?</summary><p>That's expected in noisy hostels and fields — which is why voice is never the <em>only</em> way in. Every spoken action also exists as a big, tappable button, and every answer appears as large text as well as speech.</p></details>
+    <details><summary>Why Hindi, Punjabi and English?</summary><p>Because that's what people around Patiala actually speak — often mixing all three in one sentence. The voice prompts in this demo are written that mixed way on purpose.</p></details>
+    <details><summary>What category is this in, and what is Kiroween?</summary><p>Kiroween 2026 is Kiro's Halloween-themed hackathon on Devpost, sponsored by AWS. AawaazKit is entered in <strong>Skeleton Crew</strong>: “Build a skeleton code template lean enough to be clear but flexible enough to support various use cases. Show us its versatility with two distinct applications from your foundation.”</p></details>
+  </section>
+
+  <div class="bigquote">
+    <p>Built for the people most apps forget — and built so the next app for them is easier to make.</p>
+    <small>AawaazKit · Kiroween 2026 · Category: Skeleton Crew</small>
+  </div>
+
+  <div class="footer">
+    <p><strong style="color:var(--ink)">About this page:</strong> This is a project explainer for AawaazKit. The phone above is an interactive vision demo — menu items and the ₹2,425/quintal wheat price are illustrative examples, and the real Mandi Checker names its price source and date with every answer it speaks.</p>
+    <p><strong style="color:var(--ink)">Context &amp; sources:</strong> Kiroween 2026 and the Skeleton Crew category definition — <a href="https://kiroween.devpost.com/" target="_blank" rel="noopener">kiroween.devpost.com</a> and its <a href="https://kiroween.devpost.com/rules" target="_blank" rel="noopener">official rules</a>. The voice-first pattern for low-literacy users was also recognised at AWS's AI for Bharat hackathon (BimaSathi, a voice WhatsApp assistant for crop-insurance claims) — AawaazKit's contribution is turning that pattern into a reusable skeleton.</p>
+    <p>AawaazKit — a voice-first, offline-first skeleton in Hindi / Punjabi / English, proven with a hostel mess helper and a Patiala mandi-price checker.</p>
+  </div>
+
+</div>
+
+<script>
+var offline=false, langIdx=0;
+var langs=["Hindi + Punjabi + English","हिंदी","ਪੰਜਾਬੀ","English"];
+var content={
+  mess:{title:"Hostel Mess Helper",label:"App 1 · Live App Vision",desc:"For hostellers on patchy hostel Wi-Fi. Check the menu, log a complaint, see your mess bill — entirely by voice, entirely offline. Actions queue and sync when Wi-Fi returns.",prompts:["आज खाने में क्या है?","Aaj khane mein kya hai? — What's for dinner today?","Meri mess bill kitni hai?","Complaint likho — dal mein namak zyada hai"],answer:"Aaj dinner: Dal Tadka, Jeera Rice, Roti, Salad. Aapka mess bill is month: ₹2,840. Complaint logged offline — sync hoga jab Wi-Fi aayega. (Illustrative example.)",buttons:["🍛 Aaj ka Menu","🧾 Mera Bill","✍️ Complaint Karo","📅 Kal ka Menu"]},
+  mandi:{title:"Mandi Price Checker",label:"App 2 · Live App Vision",desc:"For farming families around Patiala. Ask by voice, hear the price spoken back with a simple trend. Recent prices stay cached offline — no data pack needed in the field.",prompts:["Patiala mandi mein gehu ka bhav?","Today's wheat price in Patiala mandi?","Pichhle hafte se zyada hai ya kam?"],answer:"Patiala Mandi — Gehu (Wheat) aaj: ₹2,425 per quintal. Pichhle hafte se ₹35 zyada. (Demo price — the real app cites its mandi source and date in the answer.)",buttons:["🌾 Gehu ka Bhav","🍚 Chawal / Paddy","📈 Trend Dekho","📤 WhatsApp par Bhejo"]},
+  core:{title:"The Skeleton Core",label:"Shared Skeleton",desc:"What both apps inherit for free — and what any future app would too. Build it once, and voice, offline, accessibility and sharing never need to be rebuilt.",prompts:["Voice intent: check_price / check_menu / log_complaint","Offline rule: last-write-wins for profile, append-only for complaints & bills","A11y rule: min 18px text, 56px tap targets, every action speakable"],answer:"Core modules: VoiceKit (speech in/out + intents) • OfflineKit (queue + sync) • AccessShell (large-text UI) • ShareKit (WhatsApp/SMS fallback).",buttons:["🎙️ VoiceKit","📴 OfflineKit","♿ AccessShell","📤 ShareKit"]}
+};
+function renderPhone(key){
+  var c=content[key];
+  document.getElementById('phoneContent').innerHTML=
+    '<h3 style="font-size:22px;margin:14px 0 4px;line-height:1.2">'+c.title+'</h3>'+
+    '<p style="opacity:.75;font-size:13px;margin:0 0 8px">'+(offline?'📴 OFFLINE — using saved data, actions will queue':'Works by voice or big tap targets')+'</p>'+
+    '<button class="mic" id="micBtn" onclick="doVoice()" aria-label="Tap to speak">🎙️</button>'+
+    '<p style="text-align:center;font-size:13px;opacity:.8;margin:0 0 10px">Tap the mic &amp; bolo — ya bada button dabao</p>'+
+    c.buttons.map(function(b){return '<button class="bigbtn" onclick="doVoice()">'+b+'</button>'}).join('')+
+    '<div class="transcript" id="transcript">Try: “'+c.prompts[0]+'”</div>';
+  document.getElementById('tabExplain').innerHTML='<div class="card"><span class="tag">'+c.label+'</span><h3 style="margin-top:10px">'+c.title+'</h3><p>'+c.desc+'</p><p style="font-size:14px;margin-top:12px;color:var(--ink)"><strong>Things people say to it:</strong></p><ul style="color:var(--muted);font-size:14px;padding-left:18px;margin:6px 0">'+c.prompts.map(function(p){return '<li>“'+p+'”</li>'}).join('')+'</ul><p style="font-size:14px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--ink)"><strong>It answers:</strong> '+c.answer+'</p></div>';
+}
+function switchTab(key,el){document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')});el.classList.add('active');renderPhone(key);window._cur=key}
+function doVoice(){
+  var mic=document.getElementById('micBtn'); var tr=document.getElementById('transcript'); if(!mic||!tr)return;
+  mic.classList.add('listening'); tr.textContent='🎧 Sun raha hoon… Listening…';
+  var ans=content[window._cur||'mess'].answer;
+  setTimeout(function(){mic.classList.remove('listening');tr.innerHTML='<strong>Samajh gaya ✓</strong><br>'+ans+(offline?'<br><em>📴 Offline: this action is queued and will sync later.</em>':'')},1100);
+}
+function toggleOffline(){offline=!offline;document.getElementById('netBadge').textContent=offline?'📴 Offline':'🟢 Online';renderPhone(window._cur||'mess')}
+function toggleLang(){langIdx=(langIdx+1)%langs.length;document.getElementById('langLabel').textContent=langs[langIdx]}
+function speakDemo(){try{var u=new SpeechSynthesisUtterance(content[window._cur||'mess'].answer);u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){} doVoice()}
+window._cur='mess'; renderPhone('mess');
+</script>
+</body>
+</html>
